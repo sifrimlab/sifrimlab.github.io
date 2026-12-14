@@ -4,7 +4,7 @@ import { siteContent } from '../generated/content';
 import { citation, formatDate, withBase } from '../lib/util';
 import { useDeck } from '../lib/useDeck';
 import PairMark from '../components/PairMark.vue';
-import InkField from '../components/InkField.vue';
+import TissueField from '../components/TissueField.vue';
 import PublicationItem from '../components/PublicationItem.vue';
 import type { CitationItem } from '../types/content';
 
@@ -103,7 +103,7 @@ const latestNews = siteContent.news.slice(0, 3);
   <div ref="landingEl" class="landing">
     <!-- Masthead -->
     <section class="hero" data-deck-label="Introduction">
-      <InkField class="hero__ink" :paused="inkPaused" />
+      <TissueField class="hero__ink" :paused="inkPaused" />
       <div class="wrap hero__grid">
         <div class="hero__text">
           <h1 class="hero__title">
