@@ -356,6 +356,7 @@ function compileNews(): NewsPost[] {
         title: str(d.title, slug).replace(/\.$/, ''),
         date,
         tags: list(d.tags),
+        ...(d.closed === true ? { closed: true } : {}),
         ...(image && imageExists(image) ? newsCardImage(item.filename, image, d) : {}),
         excerpt: plain(bodyHtml, 200),
         bodyHtml,

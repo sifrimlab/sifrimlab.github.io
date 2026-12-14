@@ -48,7 +48,9 @@ const posts = computed(() =>
       <ol class="list">
         <li v-for="post in posts" :key="post.slug" class="item">
           <RouterLink :to="`/news/${post.slug}`" class="item__link">
-            <time class="meta item__date" :datetime="post.date">{{ formatDate(post.date) }}</time>
+            <time class="meta item__date" :datetime="post.date"
+              >{{ formatDate(post.date) }}<template v-if="post.closed"> · Closed</template></time
+            >
             <span class="item__body">
               <span class="item__title">{{ post.title }}</span>
               <span class="item__excerpt">{{ post.excerpt }}</span>

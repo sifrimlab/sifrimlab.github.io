@@ -21,6 +21,9 @@ const older = computed(() => (index.value >= 0 ? siteContent.news[index.value + 
       <time :datetime="post.date">{{ formatDate(post.date) }}</time>
     </p>
     <h1 class="post__title">{{ post.title }}</h1>
+    <p v-if="post.closed" class="post__closed" role="status">
+      <strong>Call closed.</strong> This position is no longer open and applications are no longer accepted.
+    </p>
     <div class="prose post__body" v-html="post.bodyHtml"></div>
 
     <nav class="post__nav" aria-label="More news">
@@ -50,6 +53,15 @@ const older = computed(() => (index.value >= 0 ? siteContent.news[index.value + 
   margin-top: var(--s-4);
   max-width: 26ch;
   font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+}
+
+.post__closed {
+  margin-top: var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--muted);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  max-width: 60ch;
 }
 
 .post__body {

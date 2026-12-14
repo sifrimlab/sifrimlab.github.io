@@ -71,6 +71,8 @@ export interface NewsPost {
   readonly title: string;
   readonly date: string;
   readonly tags: readonly string[];
+  /** A job post whose call has ended (`closed: true` in its front matter). */
+  readonly closed?: boolean;
   readonly image?: string;
   /** Small version of `image` for the news cards (public/images/news/thumb/), or `image` itself. */
   readonly thumb?: string;

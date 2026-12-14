@@ -6,8 +6,9 @@ title: >-
 date: '2026-09-18'
 tags:
   - job
+closed: true
 ---
-Come join our team! PhD position open as part of an international Marie Skłodowska-Curie Doctoral Network SPACE-MEL (101311007).
+Come join our team! PhD position as part of an international Marie Skłodowska-Curie Doctoral Network SPACE-MEL (101311007).
 
 The problem is to train meaningful predictive models that can work in scenarios where training data is limited (as is by definition the case in rare disease). We have some ideas on how to do this, we need someone to help us out. If you're up for a challenge, don't hesitate to apply.
 

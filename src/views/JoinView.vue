@@ -4,7 +4,7 @@ import { formatDate, LINKS } from '../lib/util';
 import PageHead from '../components/PageHead.vue';
 
 const tracks = siteContent.join;
-const openings = siteContent.news.filter((p) => p.tags.includes('job'));
+const openings = siteContent.news.filter((p) => p.tags.includes('job') && !p.closed);
 </script>
 
 <template>
