@@ -101,11 +101,20 @@ title: Introducing LipoGrid
 date: '2026-09-18'
 tags: [paper]                    # paper | research | awards | event | conference | job
 image: /images/news/lipogrid.jpg # used as the thumbnail
+# imageFit: contain              # optional: cover (crop to fill the card) | contain (show it whole)
+# imagePosition: top             # optional: which part stays visible when cropped (CSS object-position)
 ---
 Post body in Markdown. Images: ![](/images/news/lipogrid.jpg)
 ```
 
 Posts tagged `job` also appear under "Open positions" on the Join page.
+
+**Pictures.** After adding pictures to `public/images/news/`, run `scripts/prepare-news-images.sh` (macOS)
+and commit what it changes. It shrinks originals larger than 2560 px and makes the small thumbnails in
+`public/images/news/thumb/` that the news cards load; the build warns when one is missing. The cards are 3:2.
+Pictures close to that shape (photos, mostly) are cropped to fill the card. Others (posters, square graphics,
+wide figures) are shown whole on a soft panel. Set `imageFit` to override this for a post, e.g. `contain` for a
+landscape poster whose text runs to the edges.
 
 ### Publications — automatic, weekly
 

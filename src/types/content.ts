@@ -72,6 +72,12 @@ export interface NewsPost {
   readonly date: string;
   readonly tags: readonly string[];
   readonly image?: string;
+  /** Small version of `image` for the news cards (public/images/news/thumb/), or `image` itself. */
+  readonly thumb?: string;
+  /** How the card shows the picture: `cover` crops it to fill the card, `contain` shows all of it. */
+  readonly imageFit?: 'cover' | 'contain';
+  /** CSS object-position for a cropped picture, e.g. `top` or `50% 20%`. */
+  readonly imagePosition?: string;
   readonly excerpt: string;
   readonly bodyHtml: string;
 }

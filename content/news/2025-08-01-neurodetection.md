@@ -6,6 +6,7 @@ tags:
   - paper
   - research
 image: /images/news/neurodetection.png
+imageFit: contain
 ---
 Alzheimer’s disease involves the interplay of multiple pathological processes, ultimately leading to neuronal loss and brain degeneration. In our recent collaborative study with the [**Lab of Neuropathology**](https://gbiomed.kuleuven.be/english/research/50000666/50000668/53674587), we addressed a key challenge: **quantifying neuron loss that can be attributed to individual pathologies** across thousands of histological images, while accounting for both biological and technical variability.
 

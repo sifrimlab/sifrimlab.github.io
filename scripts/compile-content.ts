@@ -273,6 +273,74 @@ function compileHome(): HomeContent {
   };
 }
 
+/**
+ * Width and height of a PNG, JPEG, GIF or WebP file, read from its header (no image library
+ * needed). Null for any other format.
+ */
+function imageSize(file: string): { width: number; height: number } | null {
+  const b = fs.readFileSync(file);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  if (b.length > 10 && b.toString('ascii', 0, 3) === 'GIF') return { width: b.readUInt16LE(6), height: b.readUInt16LE(8) };
+  if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+    }
+    return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    // Walk the JPEG markers to the first start-of-frame (SOF0-SOF15, except DHT/JPG/DAC).
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc)
+        return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+
+/** Pictures this close to the cards' 3:2 shape are cropped to fill the card; others are shown whole. */
+const COVER_RATIO = { min: 1.3, max: 1.8 };
+/** Originals bigger than this slow the post pages down; scripts/prepare-news-images.sh shrinks them. */
+const MAX_IMAGE_EDGE = 2560;
+
+type NewsCardImage = Pick<NewsPost, 'image' | 'thumb' | 'imageFit' | 'imagePosition'>;
+
+function newsCardImage(filename: string, image: string, d: Data): NewsCardImage {
+  const name = path.basename(image).replace(/\.[^.]+$/, '');
+  const thumbPath = `/images/news/thumb/${name}.jpg`;
+  const hasThumb = image.startsWith('/images/news/') && imageExists(thumbPath);
+  const size = imageSize(path.join(root, 'public', image));
+  if (image.startsWith('/images/news/')) {
+    const fix = 'run scripts/prepare-news-images.sh';
+    if (!hasThumb) console.warn(`  ! news ${filename}: no thumbnail for ${image}; ${fix}`);
+    if (size && Math.max(size.width, size.height) > MAX_IMAGE_EDGE)
+      console.warn(`  ! news ${filename}: ${image} is ${size.width}x${size.height}px; ${fix}`);
+  }
+
+  let imageFit: 'cover' | 'contain' = 'cover';
+  const fit = str(d.imageFit);
+  if (fit === 'cover' || fit === 'contain') imageFit = fit;
+  else if (fit) fail(`news ${filename}: imageFit must be "cover" or "contain", not "${fit}"`);
+  else if (size) {
+    const ratio = size.width / size.height;
+    if (ratio < COVER_RATIO.min || ratio > COVER_RATIO.max) imageFit = 'contain';
+  }
+
+  const imagePosition = str(d.imagePosition);
+  return {
+    image,
+    thumb: hasThumb ? thumbPath : image,
+    imageFit,
+    ...(imagePosition ? { imagePosition } : {}),
+  };
+}
+
 function compileNews(): NewsPost[] {
   return readDir('content/news')
     .map((item): NewsPost => {
@@ -288,7 +356,7 @@ function compileNews(): NewsPost[] {
         title: str(d.title, slug).replace(/\.$/, ''),
         date,
         tags: list(d.tags),
-        ...(image && imageExists(image) ? { image } : {}),
+        ...(image && imageExists(image) ? newsCardImage(item.filename, image, d) : {}),
         excerpt: plain(bodyHtml, 200),
         bodyHtml,
       };
@@ -314,6 +382,8 @@ const citations = compileCitations(team);
 const resources = compileResources();
 const research = compileResearch();
 const home = compileHome();
+const news = compileNews();
+const join = compileJoin();
 
 const citationIds = new Set(citations.map((c) => c.id));
 const memberSlugs = new Set(team.map((m) => m.slug));
@@ -340,9 +410,9 @@ const bundle: SiteContentBundle = {
   research,
   resources,
   team,
-  news: compileNews(),
+  news,
   citations,
-  join: compileJoin(),
+  join,
 };
 
 const outDir = path.join(root, 'src/generated');

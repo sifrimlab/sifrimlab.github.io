@@ -53,8 +53,14 @@ const posts = computed(() =>
               <span class="item__title">{{ post.title }}</span>
               <span class="item__excerpt">{{ post.excerpt }}</span>
             </span>
-            <span class="item__img">
-              <img v-if="post.image" :src="withBase(post.image)" alt="" loading="lazy" />
+            <span class="item__img" :class="{ 'is-contain': post.imageFit === 'contain' }">
+              <img
+                v-if="post.thumb"
+                :src="withBase(post.thumb)"
+                :style="post.imagePosition ? { objectPosition: post.imagePosition } : undefined"
+                alt=""
+                loading="lazy"
+              />
             </span>
           </RouterLink>
         </li>
@@ -117,11 +123,19 @@ const posts = computed(() =>
 }
 
 .item__img img {
+  display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--rule);
+}
+
+/* Posters, square and very wide figures: shown whole, matted on a soft panel instead of cropped. */
+.item__img.is-contain img {
+  object-fit: contain;
+  padding: 0.4rem;
+  background: var(--paper-2);
 }
 
 @media (max-width: 759px) {

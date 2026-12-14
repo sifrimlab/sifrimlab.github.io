@@ -4,7 +4,7 @@ import { siteContent } from '../generated/content';
 import { citation, formatDate, withBase } from '../lib/util';
 import { useDeck } from '../lib/useDeck';
 import PairMark from '../components/PairMark.vue';
-import InkField from '../components/InkField.vue';
+import TissueField from '../components/TissueField.vue';
 import PublicationItem from '../components/PublicationItem.vue';
 import type { CitationItem } from '../types/content';
 
@@ -103,7 +103,7 @@ const latestNews = siteContent.news.slice(0, 3);
   <div ref="landingEl" class="landing">
     <!-- Masthead -->
     <section class="hero" data-deck-label="Introduction">
-      <InkField class="hero__ink" :paused="inkPaused" />
+      <TissueField class="hero__ink" :paused="inkPaused" />
       <div class="wrap hero__grid">
         <div class="hero__text">
           <h1 class="hero__title">
@@ -234,8 +234,14 @@ const latestNews = siteContent.news.slice(0, 3);
         <ul class="news">
           <li v-for="post in latestNews" :key="post.slug" class="news__item" data-reveal>
             <RouterLink :to="`/news/${post.slug}`" class="news__link">
-              <span class="news__img">
-                <img v-if="post.image" :src="withBase(post.image)" alt="" loading="lazy" />
+              <span class="news__img" :class="{ 'is-contain': post.imageFit === 'contain' }">
+                <img
+                  v-if="post.thumb"
+                  :src="withBase(post.thumb)"
+                  :style="post.imagePosition ? { objectPosition: post.imagePosition } : undefined"
+                  alt=""
+                  loading="lazy"
+                />
                 <PairMark v-else :size="48" />
               </span>
               <time class="meta" :datetime="post.date">{{ formatDate(post.date) }}</time>
@@ -1124,6 +1130,16 @@ html:not(.deck) .deck-dots {
 
 .news__link:hover .news__img img {
   transform: scale(1.03);
+}
+
+/* Posters, square and very wide figures: shown whole, matted on a soft panel instead of cropped. */
+.news__img.is-contain {
+  background: var(--paper-2);
+}
+
+.news__img.is-contain img {
+  object-fit: contain;
+  padding: clamp(0.5rem, 1.5vw, 0.9rem);
 }
 
 .news__title {
