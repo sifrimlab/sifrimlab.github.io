@@ -152,7 +152,17 @@ function toggleTheme(event: MouseEvent): void {
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(10px);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 1px solid var(--rule);
+}
+
+/* the lower edge: the logo's five hairlines, across the full width */
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -9px 0;
+  height: 9px;
+  background: var(--spectrum);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .nav__bar {
@@ -290,7 +300,7 @@ function toggleTheme(event: MouseEvent): void {
 
   .nav__menu {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 9px); /* below the spectrum edge */
     left: 0;
     right: 0;
     flex-direction: column;
@@ -308,8 +318,10 @@ function toggleTheme(event: MouseEvent): void {
 
   .nav__link {
     padding: 0.85rem 0;
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: 1.35rem;
+    font-weight: 560;
+    letter-spacing: -0.015em;
     border-bottom: 1px solid var(--rule);
   }
 

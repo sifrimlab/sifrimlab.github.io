@@ -148,9 +148,10 @@ Run locally: `pip install -r _cite/requirements.txt && python _cite/cite.py && n
 
 ## Design
 
-- **Colour.** "Paper and two inks": a warm paper ground with blue-black text. The logo's orange stands for **biology** and a deep blue for **computation**, used with equal weight. Dark mode is a blue-grey night, not black. Tokens are in [`src/styles/tokens.css`](src/styles/tokens.css).
-- **Type.** *Newsreader*, an editorial serif, for headings and reading text; *Instrument Sans* for navigation, labels and metadata. Both fonts are self-hosted, so the site makes no third-party requests.
-- **Motifs.** The "pair" glyph (an orange node linked to a blue node) and the hero network are both taken from the logo's node-graph.
+- **Colour.** "Spectrum", drawn from the logo: a cool slide-glass ground with blue-black text. The logo's orange stands for **biology** and the logo's blue (deepened for legibility) for **computation**, used with equal weight. Dark mode is a deep slate night, not black. Tokens are in [`src/styles/tokens.css`](src/styles/tokens.css).
+- **Type.** *Schibsted Grotesk* for headings, navigation, labels and metadata; *Literata* for reading text. Both fonts are self-hosted, so the site makes no third-party requests.
+- **Motifs.** The logo's M is drawn as five coloured hairlines (red, orange, yellow, green, blue). Those five hairlines (`--spectrum`) are the one recurring device: the lower edge of the navigation bar and the marker in front of each section label. Corners are square, like the mark. The "pair" glyph (an orange node linked to a blue node) and the hero network are taken from the logo's node-graph.
+- **Restraint.** Labels are in sentence case, links are marked by their underline (only links that leave the site carry ↗), and research themes are not numbered, because they are not a sequence.
 
 ## Development
 

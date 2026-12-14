@@ -1,7 +1,7 @@
 import { createApp, createSSRApp } from 'vue';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';

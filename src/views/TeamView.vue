@@ -143,7 +143,9 @@ const alumni = team.filter((m) => m.isAlumni);
 }
 
 .pi__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: var(--t-h2);
   line-height: 1.1;
 }
@@ -210,7 +212,9 @@ const alumni = team.filter((m) => m.isAlumni);
 }
 
 .alumni__initials {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: 1.3rem;
   color: var(--muted);
 }
@@ -222,7 +226,9 @@ const alumni = team.filter((m) => m.isAlumni);
 }
 
 .alumni__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: 1.15rem;
   line-height: 1.25;
   text-decoration: none;

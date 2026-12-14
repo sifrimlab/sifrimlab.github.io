@@ -94,7 +94,9 @@ const older = computed(() => (index.value >= 0 ? siteContent.news[index.value + 
 }
 
 .post__nav-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: 1.15rem;
   line-height: 1.3;
   max-width: 34ch;

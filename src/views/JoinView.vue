@@ -82,7 +82,9 @@ const openings = siteContent.news.filter((p) => p.tags.includes('job') && !p.clo
 }
 
 .opening__title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: 1.35rem;
   line-height: 1.3;
 }

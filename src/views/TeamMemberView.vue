@@ -150,7 +150,9 @@ const links = computed(() => {
 }
 
 .member__themes a {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.012em;
   font-size: 1.2rem;
   text-decoration-color: var(--bio);
 }

@@ -52,19 +52,15 @@ onBeforeUnmount(() => observer?.disconnect());
       <aside class="toc" aria-label="Research themes">
         <p class="label">Themes</p>
         <ol>
-          <li v-for="(t, i) in themes" :key="t.slug">
-            <a :href="`#${t.slug}`" :aria-current="active === t.slug ? 'true' : undefined">
-              <span class="toc__num">{{ String(i + 1).padStart(2, '0') }}</span>
-              <span>{{ t.title }}</span>
-            </a>
+          <li v-for="t in themes" :key="t.slug">
+            <a :href="`#${t.slug}`" :aria-current="active === t.slug ? 'true' : undefined">{{ t.title }}</a>
           </li>
         </ol>
         <RouterLink to="/publications" class="more toc__more">All publications</RouterLink>
       </aside>
 
       <div class="research__body">
-        <section v-for="(t, i) in themes" :id="t.slug" :key="t.slug" class="rtheme" :aria-labelledby="`${t.slug}-title`">
-          <p class="rtheme__num">{{ String(i + 1).padStart(2, '0') }}</p>
+        <section v-for="t in themes" :id="t.slug" :key="t.slug" class="rtheme" :aria-labelledby="`${t.slug}-title`">
           <h2 :id="`${t.slug}-title`">{{ t.title }}</h2>
 
           <div class="prose rtheme__prose" v-html="t.bodyHtml"></div>
@@ -138,20 +134,17 @@ onBeforeUnmount(() => observer?.disconnect());
 }
 
 .toc ol a {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: var(--s-2);
-  padding-block: var(--s-3);
+  display: block;
+  padding: var(--s-3) 0 var(--s-3) var(--s-3);
+  /* the theme in view is marked by an orange bar on its left edge */
+  border-left: 2px solid transparent;
   font-size: var(--t-small);
   line-height: 1.35;
   color: var(--ink-2);
   text-decoration: none;
-  transition: color 0.2s var(--ease);
-}
-
-.toc__num {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 .toc ol a:hover,
@@ -159,8 +152,8 @@ onBeforeUnmount(() => observer?.disconnect());
   color: var(--ink);
 }
 
-.toc a[aria-current='true'] .toc__num {
-  color: var(--bio-text);
+.toc a[aria-current='true'] {
+  border-left-color: var(--bio);
 }
 
 .toc__more {
@@ -201,15 +194,7 @@ onBeforeUnmount(() => observer?.disconnect());
   padding-top: 0;
 }
 
-.rtheme__num {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .rtheme h2 {
-  margin-top: var(--s-2);
   max-width: 24ch;
 }
 
@@ -270,10 +255,8 @@ onBeforeUnmount(() => observer?.disconnect());
 }
 
 .resource__kind {
-  font-size: var(--t-label);
+  font-size: var(--t-small);
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--comp-text);
 }
 

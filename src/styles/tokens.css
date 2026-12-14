@@ -1,37 +1,63 @@
 /*
- * LMIB design tokens: "paper & two inks".
+ * LMIB design tokens: "Spectrum".
  *
- * Two inks carry equal weight:
+ * Drawn from the logo: the LMIB mark is built from parallel hairlines, and its M carries
+ * five stripes (red, orange, yellow, green, blue). Those five hairlines (--spectrum) are
+ * the site's one recurring device: the lower edge of the navigation bar and the marker in
+ * front of section labels. Corners are square, like the mark.
+ *
+ * Two inks carry equal weight, both taken from the logo:
  *   --bio   the logo's orange, used for biology (questions, tissue, molecules)
- *   --comp  a deep Leuven-adjacent blue, used for computation (models, methods)
- * They sit on a warm paper ground with blue-black text: never flat black.
- * Dark mode is a blue-grey night, not black.
+ *   --comp  the logo's blue, deepened for legible text, used for computation (models, methods)
+ * They sit on a cool slide-glass ground with blue-black text. Dark mode is a deep slate night.
  */
 :root {
   color-scheme: light;
 
   /* ground */
-  --paper: #faf8f5;
-  --paper-2: #f4f2ed;
-  --surface: #fefdfb;
-  --ink: #1a2130;
-  --ink-2: #333b4c;
-  --muted: #5c6372;
-  --rule: rgb(26 33 48 / 0.13);
-  --rule-strong: rgb(26 33 48 / 0.28);
+  --paper: #f5f7f8;
+  --paper-2: #e9eef1;
+  --surface: #ffffff;
+  --ink: #0f1923;
+  --ink-2: #283645;
+  --muted: #536171;
+  --rule: rgb(15 25 35 / 0.12);
+  --rule-strong: rgb(15 25 35 / 0.3);
 
   /* the two inks */
-  --bio: #c4572a;
-  --bio-text: #a9461d;
-  --bio-tint: #f4e2d6;
-  --comp: #23477a;
-  --comp-text: #23477a;
-  --comp-tint: #dfe6f0;
-  --node-grey: #8a8f99;
+  --bio: #da6241;
+  --bio-text: #ad4427;
+  --bio-tint: #f8e1d8;
+  --comp: #0a6fa6;
+  --comp-text: #0a6396;
+  --comp-tint: #d9ebf5;
+  --node-grey: #8a949e;
+
+  /* the logo's five stripes, as five 1px hairlines with 1px gaps (9px in all) */
+  --spec-1: #d12625;
+  --spec-2: #da6241;
+  --spec-3: #f1cb29;
+  --spec-4: #4bb249;
+  --spec-5: #009eda;
+  --spectrum: linear-gradient(
+    to bottom,
+    var(--spec-1) 0 1px,
+    transparent 1px 2px,
+    var(--spec-2) 2px 3px,
+    transparent 3px 4px,
+    var(--spec-3) 4px 5px,
+    transparent 5px 6px,
+    var(--spec-4) 6px 7px,
+    transparent 7px 8px,
+    var(--spec-5) 8px 9px
+  );
 
   /* type */
-  --font-serif: 'Newsreader Variable', 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Schibsted Grotesk: headings and interface (square and sturdy, like the mark).
+     Literata: reading text (made for long-form reading on screen). */
+  --font-display: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-display);
+  --font-serif: 'Literata Variable', 'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --t-display: clamp(2.6rem, 1.6rem + 4.4vw, 5.4rem);
   --t-h1: clamp(2.3rem, 1.7rem + 2.6vw, 3.9rem);
@@ -62,46 +88,46 @@
   --measure: 66ch;
   /* rendered height of the navigation bar (rem, brought down by --chrome-zoom: see index.html) */
   --nav-h: calc(4.25rem * var(--chrome-zoom, 1));
-  --radius: 4px;
+  --radius: 0;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: #141a26;
-    --paper-2: #182030;
-    --surface: #1b2333;
-    --ink: #ebe7df;
-    --ink-2: #cfd2d8;
-    --muted: #a3a9b6;
-    --rule: rgb(235 231 223 / 0.13);
-    --rule-strong: rgb(235 231 223 / 0.3);
-    --bio: #e8875a;
-    --bio-text: #f09a6b;
-    --bio-tint: #33261f;
-    --comp: #7fa3dc;
-    --comp-text: #94b4e6;
-    --comp-tint: #1d2a41;
-    --node-grey: #6d7483;
+    --paper: #0f161d;
+    --paper-2: #141d26;
+    --surface: #17212b;
+    --ink: #e8edf1;
+    --ink-2: #c7d0d8;
+    --muted: #95a2af;
+    --rule: rgb(232 237 241 / 0.13);
+    --rule-strong: rgb(232 237 241 / 0.3);
+    --bio: #ee8564;
+    --bio-text: #f39878;
+    --bio-tint: #33231d;
+    --comp: #45b4ea;
+    --comp-text: #6cc3ee;
+    --comp-tint: #12293a;
+    --node-grey: #6d7a87;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #141a26;
-  --paper-2: #182030;
-  --surface: #1b2333;
-  --ink: #ebe7df;
-  --ink-2: #cfd2d8;
-  --muted: #a3a9b6;
-  --rule: rgb(235 231 223 / 0.13);
-  --rule-strong: rgb(235 231 223 / 0.3);
-  --bio: #e8875a;
-  --bio-text: #f09a6b;
-  --bio-tint: #33261f;
-  --comp: #7fa3dc;
-  --comp-text: #94b4e6;
-  --comp-tint: #1d2a41;
-  --node-grey: #6d7483;
+  --paper: #0f161d;
+  --paper-2: #141d26;
+  --surface: #17212b;
+  --ink: #e8edf1;
+  --ink-2: #c7d0d8;
+  --muted: #95a2af;
+  --rule: rgb(232 237 241 / 0.13);
+  --rule-strong: rgb(232 237 241 / 0.3);
+  --bio: #ee8564;
+  --bio-text: #f39878;
+  --bio-tint: #33231d;
+  --comp: #45b4ea;
+  --comp-text: #6cc3ee;
+  --comp-tint: #12293a;
+  --node-grey: #6d7a87;
 }

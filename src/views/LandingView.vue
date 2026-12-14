@@ -126,7 +126,7 @@ const latestNews = siteContent.news.slice(0, 3);
     <section v-if="context" class="approach" aria-labelledby="approach-title" data-deck-label="Our approach">
       <div class="wrap approach__inner">
         <h2 id="approach-title" class="approach__title" data-reveal>
-          <span class="approach__our">Our</span>{{ ' ' }}<span class="approach__word">approach</span>
+          Our approach
         </h2>
 
         <p class="approach__text" data-reveal>
@@ -167,9 +167,7 @@ const latestNews = siteContent.news.slice(0, 3);
                 @click="activeTheme = i"
                 @focus="activeTheme = i"
               >
-                <span class="tab__num">{{ String(i + 1).padStart(2, '0') }}</span>
                 <span class="tab__title">{{ t.title }}</span>
-                <span class="tab__arrow" aria-hidden="true">→</span>
               </button>
             </li>
           </ol>
@@ -186,7 +184,7 @@ const latestNews = siteContent.news.slice(0, 3);
               :aria-labelledby="`theme-tab-${t.slug}`"
             >
               <h3 class="panel__title">
-                <span class="panel__num">{{ String(i + 1).padStart(2, '0') }}</span>{{ t.title }}
+                {{ t.title }}
               </h3>
               <div class="panel__thread">
                 <div class="panel__step panel__step--bio">
@@ -517,9 +515,8 @@ html.deck .landing .people__photo img {
 
 .deck-dots__dot::before {
   content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
+  width: 0.9rem;
+  height: 2px;
   background: var(--rule-strong);
   transition:
     transform 0.4s var(--ease),
@@ -532,7 +529,7 @@ html.deck .landing .people__photo img {
 
 .deck-dots__dot.is-current::before {
   background: var(--bio);
-  transform: scale(1.5);
+  transform: scaleX(1.6);
 }
 
 .deck-dots__label {
@@ -622,11 +619,10 @@ html:not(.deck) .deck-dots {
 }
 
 .hero__lab {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
-  font-weight: 450;
-  font-style: italic;
-  letter-spacing: 0;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--ink-2);
 }
 
@@ -634,9 +630,9 @@ html:not(.deck) .deck-dots {
   display: grid;
   /* scales with width and height: larger on big screens, restrained on short ones */
   font-size: clamp(2.5rem, min(1.3rem + 3.9vw, 0.5rem + 7.2vh), 5.6rem);
-  font-weight: 380;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 640;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .hero__line {
@@ -644,8 +640,7 @@ html:not(.deck) .deck-dots {
 }
 
 .hero__for {
-  font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -663,31 +658,19 @@ html:not(.deck) .deck-dots {
 }
 
 /* ── Approach ──
-   A full-screen band of its own: a ground one step darker than the paper (a deeper beige in
-   light mode, a deeper night in dark mode) sets it apart from the sections around it, and
-   large serif type makes the framing statement the second chapter of the page rather than
-   one of many subsections. All colours follow the theme tokens. */
+   A full-screen band of its own: the second ground (--paper-2, one step deeper than the paper
+   in both themes) sets it apart from the sections around it, and large type makes the framing
+   statement the second chapter of the page rather than one of many subsections. */
 .approach {
-  --slab: #e6ddca;
   position: relative;
   display: flex;
   align-items: center;
   min-height: calc(100vh - var(--nav-h));
   min-height: calc(100svh - var(--nav-h));
   padding-block: clamp(4rem, 12vh, 8rem);
-  background: var(--slab);
+  background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
   color: var(--ink);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .approach {
-    --slab: #0f1520;
-  }
-}
-
-:root[data-theme='dark'] .approach {
-  --slab: #0f1520;
 }
 
 .approach__inner {
@@ -695,23 +678,13 @@ html:not(.deck) .deck-dots {
   gap: clamp(2.5rem, 7vh, 4.5rem);
 }
 
-/* same voice as the landing headline: light italic connective, one word in ink colour */
+/* same voice as the landing headline */
 .approach__title {
   font-size: clamp(3rem, min(1.4rem + 5.2vw, 0.4rem + 7.5vh), 6.6rem);
-  font-weight: 380;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: 640;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   color: var(--ink);
-}
-
-.approach__our {
-  font-style: italic;
-  font-weight: 300;
-  color: var(--muted);
-}
-
-.approach__word {
-  color: var(--bio-text);
 }
 
 .approach__text {
@@ -772,13 +745,6 @@ html:not(.deck) .deck-dots {
   font-size: var(--t-h3);
 }
 
-.panel__num {
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 /* the thread: an orange node (the question) joined to a blue node (the approach) */
 .panel__thread {
   position: relative;
@@ -794,7 +760,6 @@ html:not(.deck) .deck-dots {
   top: 0.55rem;
   bottom: 0.55rem;
   width: 2px;
-  border-radius: 2px;
   background: linear-gradient(to bottom, var(--bio), var(--comp));
   transform-origin: top;
 }
@@ -813,7 +778,6 @@ html:not(.deck) .deck-dots {
   top: 0.02rem;
   width: 0.95rem;
   height: 0.95rem;
-  border-radius: 50%;
   background: var(--bio);
   box-shadow: 0 0 0 5px var(--paper);
 }
@@ -825,7 +789,6 @@ html:not(.deck) .deck-dots {
 .panel__question {
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, min(1.1rem + 1.1vw, 0.5rem + 2.7vh), 2.15rem);
-  font-style: italic;
   font-weight: 340;
   line-height: 1.22;
   letter-spacing: -0.015em;
@@ -863,16 +826,24 @@ html:not(.deck) .deck-dots {
 
   .tab {
     display: grid;
-    grid-template-columns: 2.25rem 1fr auto;
+    grid-template-columns: 1fr;
     align-items: baseline;
     width: 100%;
-    padding: clamp(0.35rem, 1.5vh, 1rem) 0;
+    padding: clamp(0.35rem, 1.5vh, 1rem) 0 clamp(0.35rem, 1.5vh, 1rem) 1rem;
     border: 0;
+    /* the active theme is marked by an orange bar on its left edge */
+    border-left: 2px solid transparent;
     background: none;
     text-align: left;
     cursor: pointer;
     color: var(--muted);
-    transition: color 0.3s var(--ease);
+    transition:
+      color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .tab.is-active {
+    border-left-color: var(--bio);
   }
 
   .tab:hover,
@@ -880,37 +851,12 @@ html:not(.deck) .deck-dots {
     color: var(--ink);
   }
 
-  .tab__num {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.3s var(--ease);
-  }
-
-  .tab.is-active .tab__num {
-    color: var(--bio-text);
-  }
-
   .tab__title {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: clamp(1.05rem, min(0.95rem + 0.75vw, 0.5rem + 1.8vh), 1.6rem);
-    font-weight: 400;
+    font-weight: 560;
     line-height: 1.18;
-    letter-spacing: -0.012em;
-  }
-
-  .tab__arrow {
-    opacity: 0;
-    transform: translateX(-8px);
-    transition:
-      opacity 0.3s var(--ease),
-      transform 0.3s var(--ease);
-  }
-
-  .tab.is-active .tab__arrow {
-    opacity: 1;
-    transform: none;
-    color: var(--comp-text);
+    letter-spacing: -0.015em;
   }
 
   .js-reveal .panel__title {

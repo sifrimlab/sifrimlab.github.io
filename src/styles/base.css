@@ -53,28 +53,29 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 420;
-  font-optical-sizing: auto;
-  line-height: 1.1;
-  letter-spacing: -0.012em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
   text-wrap: balance;
   color: var(--ink);
 }
 
 h1 {
   font-size: var(--t-h1);
-  letter-spacing: -0.022em;
+  letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: var(--t-h2);
-  letter-spacing: -0.018em;
+  letter-spacing: -0.03em;
 }
 
 h3 {
   font-size: var(--t-h3);
+  font-weight: 560;
   line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 p {
